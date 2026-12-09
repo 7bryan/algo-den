@@ -20,19 +20,29 @@ int main() {
 
   int n, x;
   cin >> n >> x;
-  int ans = 0;
+
   vll nums(n);
   vll pref(n + 1);
+
   FOR(i, 0, n) {
     cin >> nums[i];
     pref[i + 1] = pref[i] + nums[i];
   }
 
-  FOR(i, 1, n) {
-    FOR(j, i + 1, n + 1) {
-      if (pref[j] - pref[i - 1] == x)
-        ans++;
-    }
+  // FOR(i, 1, n) {
+  //   FOR(j, i + 1, n + 1) {
+  //     if (pref[j] - pref[i - 1] == x)
+  //       ans++;
+  //   }
+  // }
+
+  map<ll, ll> seen;
+  seen[0] = 1;
+  ll ans = 0;
+
+  FOR(j, 1, n + 1) {
+    ans += seen[pref[j] - x];
+    seen[pref[j]]++;
   }
 
   cout << ans;
