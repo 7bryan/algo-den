@@ -36,6 +36,7 @@ int main() {
   //   }
   // }
 
+  // arramge to pref[i - 1] = pref[j] - x
   map<ll, ll> seen;
   seen[0] = 1;
   ll ans = 0;
