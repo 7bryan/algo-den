@@ -28,17 +28,18 @@ int main() {
     pref[i + 1] = pref[i] + nums[i];
   }
 
-  map<ll, pair<ll, ll>>
-      seen; // first value of is the seen and the second is the length (r - l)
-  seen[0] = {0, 0};
+  // arrange to pref[i - 1] = pref[j] - x
+  map<ll, ll> first_seen;
+  first_seen[0] = 0;
   ll ans = 0;
 
-  // arrange to pref[i - 1] = pref[j] - x
-
-  FOR(i, 1, n + 1) {
-    ll len = seen[pref[i]].second - k;
-    seen[pref[i]].first = len;
-    ans = max(ans, len);
+  FOR(r, 1, n + 1) {
+    if (first_seen.count(pref[r] - k)) {
+      ans = max(ans, r - first_seen[pref[r] - k]);
+    }
+    if (!first_seen.count(pref[r])) {
+      first_seen[pref[r]] = r;
+    }
   }
 
   cout << ans;

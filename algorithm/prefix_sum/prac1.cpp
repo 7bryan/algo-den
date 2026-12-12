@@ -14,6 +14,13 @@ using namespace std;
 #define FOR(i, a, b) for (int i = (a); i < (b); i++)
 #define ROF(i, a, b) for (int i = (b); i > (a); i--)
 
+/*
+ * Problem 1: Static Range Sum Queries (Basic 1D Prefix Sum)
+ * Task: Given an array of N integers and Q queries [L, R] (1-indexed), output
+ * the sum in [L, R]. Pattern: 1-based padded prefix array (pref[0] = 0). Query
+ * = pref[R] - pref[L - 1]. Complexity: O(N + Q) time, O(N) space.
+ */
+
 void solve() {
   int n, q;
   cin >> n >> q;

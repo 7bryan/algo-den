@@ -14,6 +14,14 @@ using namespace std;
 #define FOR(i, a, b) for (int i = (a); i < (b); i++)
 #define ROF(i, a, b) for (int i = (b); i > (a); i--)
 
+/*
+ * Problem 2: Subarray Sums II (Prefix Sum + Frequency Map)
+ * Task: Count contiguous subarrays summing to X (array can contain negative
+ * numbers). Pattern: Fix right endpoint r. Find previous prefix sums equal to
+ * (pref[r] - X). Initialize seen[0] = 1 for subarrays starting at index 1.
+ * Complexity: O(N log N) time, O(N) space.
+ */
+
 int main() {
   ios_base::sync_with_stdio(false);
   cin.tie(nullptr);
