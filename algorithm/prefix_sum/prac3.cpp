@@ -14,6 +14,14 @@ using namespace std;
 #define FOR(i, a, b) for (int i = (a); i < (b); i++)
 #define ROF(i, a, b) for (int i = (b); i > (a); i--)
 
+/*
+ * Problem 3: Subarray Divisibility (Prefix Sum + Modulo)
+ * Task: Count contiguous subarrays whose sum is divisible by N (can have
+ * negative elements). Pattern: Two prefix sums have a difference divisible by N
+ * iff they share the same remainder. Normalize negative remainders: rem =
+ * ((pref[r] % N) + N) % N. Complexity: O(N) time, O(N) space.
+ */
+
 int main() {
   ios_base::sync_with_stdio(false);
   cin.tie(nullptr);
