@@ -14,6 +14,15 @@ using namespace std;
 #define FOR(i, a, b) for (int i = (a); i < (b); i++)
 #define ROF(i, a, b) for (int i = (b); i > (a); i--)
 
+/*
+ * Problem 5: Longest Subarray with Sum K (Prefix Sum + First-Seen Index Map)
+ * Task: Find the maximum length of a contiguous subarray summing to K (can have
+ * negatives/zeros). Pattern: Store only the EARLIEST index where each prefix
+ * sum occurs (never overwrite). Guard lookups with first_seen.count(pref[r] -
+ * K) so missing keys aren't auto-inserted as 0. Complexity: O(N log N) time,
+ * O(N) space.
+ */
+
 int main() {
   ios_base::sync_with_stdio(false);
   cin.tie(nullptr);
