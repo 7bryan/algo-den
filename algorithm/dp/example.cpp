@@ -47,6 +47,8 @@ int tabulation(int x) {
       }
     }
   }
+
+  return dp[x];
 }
 
 int main() {
